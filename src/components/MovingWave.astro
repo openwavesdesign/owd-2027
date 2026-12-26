@@ -4,22 +4,21 @@
  * Each layer repeats exactly halfway along, so the loop has no visible jump.
  * Pages that use this need a MotionToggle so visitors can pause it.
  */
-interface Props { to: string; back?: string; tall?: boolean }
-const { to, back = 'var(--teal)', tall = false } = Astro.props;
+interface Props { to: string; back?: string }
+const { to, back = 'var(--teal)' } = Astro.props;
 /** `count` waves across each half of a 2880-wide strip, centered on `y`. */
 const wave = (y: number, height: number, count: number) => {
   const half = 1440 / count / 2;
   return `M0 ${y}q${half / 2} ${-height} ${half} 0${`t${half} 0`.repeat(count * 4 - 1)}V140H0Z`;
 };
 ---
-<div class:list={['moving-wave', { tall }]} aria-hidden="true">
+<div class="moving-wave" aria-hidden="true">
   <svg class="far" viewBox="0 0 2880 140" preserveAspectRatio="none"><path d={wave(48, 60, 1)} fill={back} /></svg>
   <svg class="mid" viewBox="0 0 2880 140" preserveAspectRatio="none"><path d={wave(74, 48, 2)} fill={back} /></svg>
   <svg class="near" viewBox="0 0 2880 140" preserveAspectRatio="none"><path d={wave(108, 36, 1)} fill={to} /></svg>
 </div>
 <style>
   .moving-wave { position: relative; height: clamp(3.5rem, 9vw, 8.75rem); overflow: hidden; margin-bottom: -2px; }
-  .tall { height: clamp(7.5rem, 17vw, 16rem); }
   svg { position: absolute; left: 0; bottom: 0; width: max(200%, 100rem); max-width: none; height: 100%; }
   /* Lift the back layers slightly so they never show as a thin line under the front one. */
   .far, .mid { bottom: 3px; }
