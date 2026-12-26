@@ -5,13 +5,13 @@ import SoftSection from '../components/SoftSection.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { site } from '../site';
 ---
-<Base title="Contact" description="Book a free 15-minute call or send Craig a message about your website, content or marketing.">
+<Base title="Contact" description="Book a free 15-minute intro call or send Craig a message about your website, content or marketing.">
   <PageIntro title="Tell me what you’re stuck on."><p>Book a time to talk, or send a message if you’d rather write it down.</p></PageIntro>
   <SoftSection>
   <div class="wrap contact">
     <div class="stack">
-      <h2>Book a free call</h2>
-      <p>It’s 15 minutes by phone. We’ll talk through what’s going on, and I’ll tell you whether I can help.</p>
+      <h2>Book a free intro call</h2>
+      <p>It’s 15 minutes by phone. Tell me what you’re working on, and I’ll tell you which service fits, if any.</p>
       <div class="actions"><a class="button" href={site.bookingUrl}>{site.bookingLabel}</a></div>
       <h3 class="other">Email, call or text</h3>
       <p><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`tel:${site.phone}`}>{site.phone}</a></p>
