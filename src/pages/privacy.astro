@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
+import SoftSection from '../components/SoftSection.astro';
 import { site } from '../site';
 ---
 <Base title="Privacy" description="What information this website collects and how it is used.">
   <PageIntro title="Privacy"><p>What this website collects, and what happens to it.</p></PageIntro>
+  <SoftSection>
   <div class="wrap page">
     <h2>When you contact me</h2>
     <p>The contact form is provided by HubSpot, which stores your message and contact details for me and may use cookies. If you book a call, Calendly collects the details you enter to schedule it. I use this information to reply to you and to work with you.</p>
@@ -14,5 +16,6 @@ import { site } from '../site';
     <h2>Your choices</h2>
     <p>Email <a href={`mailto:${site.email}`}>{site.email}</a> to ask what information I have about you, correct it, or have it deleted.</p>
   </div>
+  </SoftSection>
 </Base>
 <style>.page { padding-block: 1rem var(--section); } h2 { font-size: 1.6rem; margin: 2.25rem 0 0.75rem; }</style>

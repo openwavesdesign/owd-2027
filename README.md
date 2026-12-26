@@ -32,6 +32,7 @@ Get permission from anyone who can be recognized, and from Joanna and Dan. If a 
 - [ ] You're happy with the prices. They're drafts in `src/site.ts`.
 - [ ] The contact form on `/contact/` loads, and a test message reaches HubSpot.
 - [ ] The Calendly link opens your 15-minute Discovery Call.
+- [ ] You've edited the six bubble answers so they match the advice you'd give.
 - [ ] The text sounds like you, and everything on the Website Projects and Privacy pages is accurate.
 - [ ] Old addresses such as `/pricing/` and `/portfolio/jos-desserts/` redirect correctly.
 - [ ] Analytics is added if you want it. None is included. Update the Privacy page if you add it.
@@ -48,6 +49,14 @@ Get permission from anyone who can be recognized, and from Joanna and Dan. If a 
 | Redirects from the old site | `vercel.json` |
 
 To add a case study, copy a Markdown file in `src/data/case-studies/`, then add its photo name to the list in `src/site.ts`.
+
+## Movement
+
+- On the home page, the question bubbles bob, the example scores fill once when they scroll into view, and the splash sweeps around your photo once.
+- Waves roll slowly under every page title and between some sections.
+- The **Pause motion** button near the bubbles and in the footer stops it all, and the choice is remembered.
+- Nothing moves for visitors whose device is set to reduce motion.
+- The bubble answers are drafts. Edit them near the top of `src/pages/index.astro`.
 
 ## Run it on your computer
 

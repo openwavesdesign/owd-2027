@@ -9,4 +9,8 @@
   .ring { position: relative; width: 100%; aspect-ratio: 290 / 300; }
   .ring-photo { position: absolute; left: 17.2%; top: 10.3%; width: 74.6%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
   svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--teal); }
+  /* The splash sweeps around the photo once when the page loads. */
+  @property --sweep { syntax: '<angle>'; inherits: false; initial-value: 360deg; }
+  :global(.motion) svg { -webkit-mask-image: conic-gradient(from 80deg, #000 var(--sweep), transparent calc(var(--sweep) + 12deg)); mask-image: conic-gradient(from 80deg, #000 var(--sweep), transparent calc(var(--sweep) + 12deg)); animation: splash 1.5s 0.25s cubic-bezier(0.4, 0, 0.2, 1) both; }
+  @keyframes splash { from { --sweep: -12deg; } to { --sweep: 360deg; } }
 </style>

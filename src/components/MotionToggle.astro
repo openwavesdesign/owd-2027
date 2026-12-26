@@ -1,0 +1,33 @@
+---
+/** Pauses all looping movement. Hidden when the visitor's device asks for reduced motion. */
+---
+<button type="button" class="motion-toggle" data-motion-toggle hidden>
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M5 4h3.5v12H5zM11.500 4H15v12h-3.500z" /><path class="play" d="M6 3.500v13l10-6.500z" /></svg>
+  <span>Pause motion</span>
+</button>
+<style is:global>
+  .motion-toggle { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.4rem 1rem 0.4rem 0.75rem; font: 600 0.95rem/1 var(--head); color: var(--ocean); background: var(--white); border: 2px solid var(--teal); border-radius: 999px; cursor: pointer; }
+  .motion-toggle[hidden] { display: none; }
+  .motion-toggle:hover { background: var(--teal-pale); }
+  .motion-toggle svg { width: 1.1rem; fill: currentColor; }
+  .motion-toggle .play, .still .motion-toggle .pause { display: none; }
+  .still .motion-toggle .play { display: block; }
+</style>
+<script>
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-motion-toggle]');
+  const remember = (still: boolean) => { try { localStorage.setItem('motion', still ? 'off' : 'on'); } catch {} };
+  const draw = () => {
+    const still = root.classList.contains('still');
+    buttons.forEach((b) => { b.hidden = reduce.matches; b.querySelector('span')!.textContent = still ? 'Play motion' : 'Pause motion'; });
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const still = root.classList.toggle('still');
+    if (!still) root.classList.add('motion');
+    remember(still);
+    draw();
+  }));
+  reduce.addEventListener('change', () => { root.classList.toggle('motion', !reduce.matches && !root.classList.contains('still')); draw(); });
+  draw();
+</script>

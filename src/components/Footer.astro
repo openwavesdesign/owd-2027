@@ -1,6 +1,7 @@
 ---
 import { site } from '../site';
 import Wordmark from './Wordmark.astro';
+import MotionToggle from './MotionToggle.astro';
 ---
 <footer class="on-dark">
   <div class="wrap grid">
@@ -20,16 +21,19 @@ import Wordmark from './Wordmark.astro';
       <li><a href={`tel:${site.phone}`}>{site.phone}</a></li>
       {site.social.map(({ name, url }) => <li><a href={url}>{name}</a></li>)}
     </ul>
-    <p class="legal">© {new Date().getFullYear()} Open Waves Design, LLC</p>
+    <div class="base">
+      <p class="legal">© {new Date().getFullYear()} Open Waves Design, LLC</p>
+      <MotionToggle />
+    </div>
   </div>
 </footer>
 <style>
   footer { background: var(--ocean-deep); padding-block: 4rem 2rem; font-size: 1.05rem; }
   .grid { display: grid; gap: 2.5rem; }
   .brand :global(svg) { width: 13rem; display: block; margin-bottom: 1.25rem; }
-  .brand p { max-width: 20rem; }
   ul { list-style: none; display: grid; gap: 0.2rem; align-content: start; }
   li a { display: inline-block; padding-block: 0.3rem; overflow-wrap: anywhere; }
-  .legal { font-size: 0.95rem; padding-top: 1.5rem; }
-  @media (min-width: 48rem) { .grid { grid-template-columns: 2fr 1fr 1.4fr; } .legal { grid-column: 1 / -1; } }
+  .base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-top: 1.5rem; }
+  .legal { font-size: 0.95rem; }
+  @media (min-width: 48rem) { .grid { grid-template-columns: 2fr 1fr 1.4fr; } .base { grid-column: 1 / -1; } }
 </style>

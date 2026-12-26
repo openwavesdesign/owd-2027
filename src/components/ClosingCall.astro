@@ -1,10 +1,10 @@
 ---
 import { site } from '../site';
-import Wave from './Wave.astro';
+import MovingWave from './MovingWave.astro';
 interface Props { from?: string }
 const { from = 'var(--white)' } = Astro.props;
 ---
-<div style={`background:${from}`}><Wave to="var(--ocean)" back="var(--teal)" /></div>
+<div style={`background:${from}`}><MovingWave to="var(--ocean)" /></div>
 <section class="on-dark closing">
   <div class="wrap">
     <h2>Have a question about your website or marketing?</h2>
