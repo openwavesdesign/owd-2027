@@ -1,0 +1,30 @@
+---
+/**
+ * A wave edge that rolls slowly, like water. `to` is the color of the section below it.
+ * Each layer repeats exactly halfway along, so the loop has no visible jump.
+ * Pages that use this need a MotionToggle so visitors can pause it.
+ */
+interface Props { to: string; back?: string }
+const { to, back = 'var(--teal)' } = Astro.props;
+/** `count` waves across each half of a 2880-wide strip, centered on `y`. */
+const wave = (y: number, height: number, count: number) => {
+  const half = 1440 / count / 2;
+  return `M0 ${y}q${half / 2} ${-height} ${half} 0${`t${half} 0`.repeat(count * 4 - 1)}V140H0Z`;
+};
+---
+<div class="moving-wave" aria-hidden="true">
+  <svg class="far" viewBox="0 0 2880 140" preserveAspectRatio="none"><path d={wave(48, 60, 1)} fill={back} /></svg>
+  <svg class="mid" viewBox="0 0 2880 140" preserveAspectRatio="none"><path d={wave(74, 48, 2)} fill={back} /></svg>
+  <svg class="near" viewBox="0 0 2880 140" preserveAspectRatio="none"><path d={wave(108, 36, 1)} fill={to} /></svg>
+</div>
+<style>
+  .moving-wave { position: relative; height: clamp(3.5rem, 9vw, 8.75rem); overflow: hidden; margin-bottom: -2px; }
+  svg { position: absolute; left: 0; bottom: 0; width: max(200%, 100rem); max-width: none; height: 100%; }
+  .far { opacity: 0.35; }
+  .mid { opacity: 0.5; }
+  :global(.motion) svg { animation: roll 48s linear infinite; }
+  :global(.motion) .far { animation-duration: 80s; }
+  :global(.motion) .mid { animation-duration: 62s; animation-direction: reverse; }
+  :global(.still) svg { animation-play-state: paused !important; }
+  @keyframes roll { to { transform: translateX(-50%); } }
+</style>

@@ -50,10 +50,12 @@ Get permission from anyone who can be recognized, and from Joanna and Dan. If a 
 
 To add a case study, copy a Markdown file in `src/data/case-studies/`, then add its photo name to the list in `src/site.ts`.
 
-## Movement on the home page
+## Movement
 
-- The question bubbles bob, and the waves at the top drift. The **Pause motion** button stops both, and the choice is remembered.
-- The example scores fill once when they scroll into view, and the splash sweeps around your photo once.
+- On the home page, the question bubbles bob, the water in the example scores rolls, and the splash sweeps around your photo once.
+- The waves above "Hi, I'm Craig" and above the closing "Have a question" section roll slowly. The closing section is on most pages.
+- The waves under the page titles stay still.
+- The **Pause motion** button stops all of it, and the choice is remembered.
 - Nothing moves for visitors whose device is set to reduce motion.
 - The bubble answers are drafts. Edit them near the top of `src/pages/index.astro`.
 

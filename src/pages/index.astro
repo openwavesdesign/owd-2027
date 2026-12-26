@@ -4,7 +4,8 @@ import WaveRing from '../components/WaveRing.astro';
 import Photo from '../components/Photo.astro';
 import Scorecard from '../components/Scorecard.astro';
 import MotionToggle from '../components/MotionToggle.astro';
-import HeroWaves from '../components/HeroWaves.astro';
+import Wave from '../components/Wave.astro';
+import MovingWave from '../components/MovingWave.astro';
 import Quote from '../components/Quote.astro';
 import ClosingCall from '../components/ClosingCall.astro';
 import { site, prices } from '../site';
@@ -43,7 +44,7 @@ const steps = [
         <WaveRing><Photo name="craig-hero" width={900} height={900} sizes="(min-width: 56rem) 26rem, 75vw" eager /></WaveRing>
       </div>
     </div>
-    <HeroWaves />
+    <Wave to="var(--white)" back="var(--teal)" />
   </section>
 
   <section class="wrap questions">
@@ -100,6 +101,7 @@ const steps = [
     <p class="more"><a href="/case-studies/jos-desserts/">Read about Joanna’s website</a></p>
   </section>
 
+  <MovingWave to="var(--teal-pale)" />
   <section class="about" id="about">
     <div class="wrap about-grid">
       <div class="about-photo"><Photo name="craig-about" width={960} height={1200} sizes="(min-width: 56rem) 28rem, 90vw" /></div>
