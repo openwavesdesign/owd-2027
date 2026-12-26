@@ -1,20 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
-import Wave from '../components/Wave.astro';
 import WaveRing from '../components/WaveRing.astro';
 import Photo from '../components/Photo.astro';
 import Scorecard from '../components/Scorecard.astro';
+import MotionToggle from '../components/MotionToggle.astro';
+import HeroWaves from '../components/HeroWaves.astro';
 import Quote from '../components/Quote.astro';
 import ClosingCall from '../components/ClosingCall.astro';
 import { site, prices } from '../site';
 
+/** Short answers in Craig's voice. These are drafts: edit them so they sound right. */
 const questions = [
-  'Should I fix my website or start over?',
-  'Is WordPress, Squarespace or Shopify right for my business?',
-  'What should I be posting or writing about, and where?',
-  'Is this quote from a web company reasonable?',
-  'Which AI tools would save me time?',
-  'I can’t do everything. What should I do first?',
+  { q: 'Should I fix my website or start over?', a: 'If it does its main job and you can update it, start by fixing it. I’d start over when the platform is holding you back or the repairs cost nearly as much as a new site.' },
+  { q: 'Which website platform is right for my business?', a: 'If you sell products, I’d start with Shopify. If you don’t, I’d choose Webflow when you want to update the site yourself, or a custom-built site that needs very little upkeep when you don’t.' },
+  { q: 'What should I be posting or writing about, and where?', a: 'Start with the questions customers ask you most, and answer them one at a time. Pick one place your customers already spend time, and post at a pace you can keep up.' },
+  { q: 'Is this quote from a web company reasonable?', a: 'Check that it says what you’ll get, what costs extra, and who owns the site when it’s done. If any of that is missing, ask before you sign.' },
+  { q: 'Which AI tools would save me time?', a: 'Pick one task you repeat every week, such as drafting emails or summarizing notes. Try one tool on it for two weeks, and check everything before you use it.' },
+  { q: 'I can’t do everything. What should I do first?', a: 'Fix anything that stops people from contacting you, booking or buying. Then put your time into whatever already brings in the most customers.' },
 ];
 const steps = [
   { name: 'Audit', text: 'We start with your goals. Then I review your website and score it on strategy, user experience, design, content, accessibility and platform.' },
@@ -41,12 +43,15 @@ const steps = [
         <WaveRing><Photo name="craig-hero" width={900} height={900} sizes="(min-width: 56rem) 26rem, 75vw" eager /></WaveRing>
       </div>
     </div>
-    <Wave to="var(--white)" back="var(--teal)" />
+    <HeroWaves />
   </section>
 
   <section class="wrap questions">
-    <h2>Questions I can help you answer</h2>
-    <ul>{questions.map((q) => <li>{q}</li>)}</ul>
+    <div class="questions-top">
+      <div><h2>Questions I can help you answer</h2><p>Choose one for a quick answer.</p></div>
+      <MotionToggle />
+    </div>
+    <ul>{questions.map(({ q, a }) => <li><details><summary>{q}</summary><p>{a}</p></details></li>)}</ul>
   </section>
 
   <section class="wrap how" id="how-it-works">
@@ -117,10 +122,34 @@ const steps = [
   .portrait { width: min(100%, 26rem); justify-self: center; }
 
   .questions { padding-block: clamp(2.5rem, 5vw, 4rem) var(--section); }
-  .questions ul { list-style: none; display: grid; align-items: start; gap: 1.1rem; margin-top: 2.5rem; }
-  .questions li { position: relative; width: fit-content; max-width: 30rem; padding: 1.1rem 1.5rem; border-radius: 1.6rem; background: var(--teal-pale); color: var(--ocean); font-size: clamp(1.1rem, 1.7vw, 1.25rem); line-height: 1.4; }
-  .questions li:nth-child(odd) { border-bottom-left-radius: 0.2rem; }
-  .questions li:nth-child(even) { background: var(--sand); border-bottom-right-radius: 0.2rem; justify-self: end; }
+  .questions-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; }
+  .questions-top p { margin-top: 0.6rem; }
+  .questions ul { list-style: none; display: grid; align-items: start; gap: 2.4rem; margin-top: 2.5rem; }
+  .questions li { --tint: var(--teal-pale); position: relative; width: fit-content; max-width: 30rem; }
+  .questions li:nth-child(even) { --tint: var(--sand); justify-self: end; }
+  /* Two small circles make each one a thought bubble. */
+  .questions li::before, .questions li::after { content: ''; position: absolute; border-radius: 50%; background: var(--tint); }
+  .questions li::before { width: 1.15rem; height: 1.15rem; left: 1.5rem; bottom: -0.95rem; }
+  .questions li::after { width: 0.6rem; height: 0.6rem; left: 0.75rem; bottom: -1.65rem; }
+  .questions li:nth-child(even)::before { left: auto; right: 1.5rem; }
+  .questions li:nth-child(even)::after { left: auto; right: 0.75rem; }
+  details { background: var(--tint); border-radius: 1.8rem; color: var(--ocean); }
+  summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.4rem 1.1rem 1.6rem; border-radius: 1.8rem; font-size: clamp(1.1rem, 1.7vw, 1.25rem); line-height: 1.4; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; flex: none; margin-left: auto; width: 1rem; height: 1rem; background: linear-gradient(var(--ocean) 0 0) center / 100% 2.5px no-repeat, linear-gradient(var(--ocean) 0 0) center / 2.5px 100% no-repeat; }
+  details[open] summary::after { background: linear-gradient(var(--ocean) 0 0) center / 100% 2.5px no-repeat; }
+  summary:hover { text-decoration: underline; text-decoration-color: var(--teal); text-underline-offset: 0.25em; }
+  summary:focus-visible { border-radius: 1.8rem; }
+  details p { padding: 0 1.6rem 1.4rem; color: var(--charcoal); }
+
+  :global(.motion) .questions li { animation: bob 7s ease-in-out infinite alternate; }
+  :global(.motion) .questions li:nth-child(2) { animation-duration: 8.5s; animation-delay: -3s; }
+  :global(.motion) .questions li:nth-child(3) { animation-duration: 6.3s; animation-delay: -5s; }
+  :global(.motion) .questions li:nth-child(4) { animation-duration: 7.7s; animation-delay: -1.5s; }
+  :global(.motion) .questions li:nth-child(5) { animation-duration: 9s; animation-delay: -6s; }
+  :global(.motion) .questions li:nth-child(6) { animation-duration: 6.8s; animation-delay: -4s; }
+  .questions li:hover, .questions li:focus-within, .questions li:has(details[open]), :global(.still) .questions li { animation-play-state: paused !important; }
+  @keyframes bob { 0% { transform: translate(-3px, 8px); } 50% { transform: translate(4px, 0); } 100% { transform: translate(-2px, -8px); } }
 
   .how { padding-bottom: var(--section); scroll-margin-top: 2rem; }
   .how ol { list-style: none; display: grid; gap: 2.25rem; margin-block: 2.75rem 3.5rem; }
@@ -150,8 +179,8 @@ const steps = [
   .about-photo { border-radius: 2rem; overflow: hidden; max-width: 28rem; }
 
   @media (min-width: 48rem) {
-    .questions ul { grid-template-columns: 1fr 1fr; gap: 1.5rem 2.5rem; }
-    .questions li:nth-child(even) { justify-self: start; margin-top: 1.75rem; }
+    .questions ul { grid-template-columns: 1fr 1fr; gap: 2.75rem 2.5rem; }
+    .questions li:nth-child(even) { margin-top: 1.75rem; }
     .how ol { grid-template-columns: 1fr 1fr; gap: 2.75rem 4rem; }
     .offer-grid { grid-template-columns: 1.45fr 1fr; }
     .notes { grid-template-columns: 1fr 1fr; }
