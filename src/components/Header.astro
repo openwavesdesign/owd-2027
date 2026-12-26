@@ -11,7 +11,7 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
     <nav id="menu" aria-label="Main">
       <ul>
         {site.nav.map(({ label, href }) => <li><a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a></li>)}
-        <li><a class="button book" href={site.bookingUrl}>Book a free call</a></li>
+        <li><a class="button book" href={site.bookingUrl}>{site.bookingLabel}</a></li>
       </ul>
     </nav>
   </div>

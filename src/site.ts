@@ -4,7 +4,7 @@ export const site = {
   email: 'craig@openwavesdesign.com',
   phone: '267-328-5079',
   bookingUrl: 'https://calendly.com/openwavesdesign/discovery',
-  bookingLabel: 'Book a free 15-minute call',
+  bookingLabel: 'Book a free intro call',
   hubspot: { region: 'na2', portalId: '242375212', formId: '0eb6a393-9431-4872-a334-42336221d6af' },
   social: [
     { name: 'Instagram', url: 'https://instagram.com/openwavesdesign' },
