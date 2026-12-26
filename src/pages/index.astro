@@ -131,13 +131,10 @@ const steps = [
   .questions-top p { margin-top: 0.6rem; }
   .questions ul { list-style: none; display: grid; align-items: start; gap: 2.4rem; margin-top: 2.5rem; }
   .questions li { --tint: var(--white); position: relative; width: fit-content; max-width: 30rem; }
-  .questions li:nth-child(even) { --tint: var(--sand); justify-self: end; }
-  /* Two small circles make each one a thought bubble. */
+  /* Two small circles make each one a thought bubble. They all match so they don't read as a back-and-forth chat. */
   .questions li::before, .questions li::after { content: ''; position: absolute; border-radius: 50%; background: var(--tint); }
   .questions li::before { width: 1.15rem; height: 1.15rem; left: 1.5rem; bottom: -0.95rem; }
   .questions li::after { width: 0.6rem; height: 0.6rem; left: 0.75rem; bottom: -1.65rem; }
-  .questions li:nth-child(even)::before { left: auto; right: 1.5rem; }
-  .questions li:nth-child(even)::after { left: auto; right: 0.75rem; }
   details { background: var(--tint); border-radius: 1.8rem; color: var(--ocean); }
   summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.4rem 1.1rem 1.6rem; border-radius: 1.8rem; font-size: clamp(1.1rem, 1.7vw, 1.25rem); line-height: 1.4; }
   summary::-webkit-details-marker { display: none; }
