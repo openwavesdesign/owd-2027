@@ -1,15 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
+import SoftSection from '../components/SoftSection.astro';
 import ContactForm from '../components/ContactForm.astro';
 ---
 <Base title="Free Video Review" description="A free five-minute video review of your website." hidden>
   <PageIntro title="Get a free five-minute video review."><p>I’ll record a short video about your website: what’s working, what isn’t, and what I’d fix first.</p></PageIntro>
+  <SoftSection>
   <div class="wrap page stack">
     <h2>Send me your website</h2>
     <p>Include your website address and one thing you’d like me to look at. I review a limited number of sites each month.</p>
     <ContactForm />
     <p>Need more than a quick look? <a href="/services/#audit">See the full audit</a>.</p>
   </div>
+  </SoftSection>
 </Base>
 <style>.page { max-width: 46rem; padding-block: clamp(2rem, 4vw, 3rem) var(--section); margin-inline: auto; }</style>

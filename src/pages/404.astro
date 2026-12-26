@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
+import SoftSection from '../components/SoftSection.astro';
 ---
 <Base title="Page Not Found" description="This page doesn’t exist." hidden>
   <PageIntro title="This page isn’t here."><p>It may have moved when the site changed. Try one of these instead.</p></PageIntro>
-  <div class="wrap page"><div class="actions"><a class="button" href="/">Go to the home page</a><a href="/services/">See services and prices</a><a href="/contact/">Contact me</a></div></div>
+  <SoftSection><div class="wrap page"><div class="actions"><a class="button" href="/">Go to the home page</a><a href="/services/">See services and prices</a><a href="/contact/">Contact me</a></div></div></SoftSection>
 </Base>
 <style>.page { padding-block: 1rem var(--section); }</style>

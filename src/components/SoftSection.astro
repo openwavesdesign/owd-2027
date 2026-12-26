@@ -1,0 +1,10 @@
+---
+import MovingWave from './MovingWave.astro';
+/** The soft teal area under a page title. `next` is the color of the section below; leave it out if a wave or the footer already follows. */
+interface Props { next?: string }
+const { next } = Astro.props;
+---
+<div class="on-soft">
+  <slot />
+  {next && <MovingWave to={next} back={next} />}
+</div>

@@ -1,7 +1,6 @@
 ---
 import { site } from '../site';
 import MovingWave from './MovingWave.astro';
-import MotionToggle from './MotionToggle.astro';
 interface Props { from?: string }
 const { from = 'var(--white)' } = Astro.props;
 ---
@@ -14,12 +13,10 @@ const { from = 'var(--white)' } = Astro.props;
       <a class="button" href={site.bookingUrl}>{site.bookingLabel}</a>
       <a href="/contact/">Or send me a message</a>
     </div>
-    <div class="pause"><MotionToggle /></div>
   </div>
 </section>
 <style>
   .closing { padding-block: clamp(2rem, 5vw, 4rem) var(--section); }
   h2 { max-width: 18em; }
   .lead { margin-top: 1.25rem; }
-  .pause { margin-top: 2.5rem; }
 </style>

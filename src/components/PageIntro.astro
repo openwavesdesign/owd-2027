@@ -1,11 +1,11 @@
 ---
-import Wave from './Wave.astro';
-interface Props { title: string; to?: string }
-const { title, to = 'var(--white)' } = Astro.props;
+import MovingWave from './MovingWave.astro';
+interface Props { title: string }
+const { title } = Astro.props;
 ---
 <section class="intro">
   <div class="wrap"><h1>{title}</h1><div class="lead"><slot /></div></div>
-  <Wave to={to} back="var(--teal)" />
+  <MovingWave to="var(--teal-soft)" tall />
 </section>
 <style>
   .intro { background: var(--sand); padding-top: clamp(2.5rem, 6vw, 5rem); }

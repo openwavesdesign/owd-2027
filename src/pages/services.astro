@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
+import SoftSection from '../components/SoftSection.astro';
 import Photo from '../components/Photo.astro';
 import ClosingCall from '../components/ClosingCall.astro';
 import { site, prices } from '../site';
@@ -25,6 +26,7 @@ const faqs = [
     <p>Choose a full audit or a single session. Both have a fixed price and end with a plan in writing.</p>
   </PageIntro>
 
+  <SoftSection next="var(--teal-pale)">
   <section class="wrap offer" id="audit">
     <div class="stack">
       <h2>Website Audit and Recommendations</h2>
@@ -41,6 +43,7 @@ const faqs = [
     </div>
     <div class="photo-frame"><Photo name="craig-client" width={1200} height={1200} sizes="(min-width: 56rem) 32rem, 90vw" position="50% 40%" /></div>
   </section>
+  </SoftSection>
 
   <section class="areas section">
     <div class="wrap">

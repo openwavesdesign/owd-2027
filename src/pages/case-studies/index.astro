@@ -2,12 +2,14 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
+import SoftSection from '../../components/SoftSection.astro';
 import Photo from '../../components/Photo.astro';
 import ClosingCall from '../../components/ClosingCall.astro';
 const studies = (await getCollection('caseStudies')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title="Case Studies" description="How small business owners worked out what their website needed, and what we built.">
   <PageIntro title="The decisions behind the websites."><p>Each project started with a question about what the business needed most. Here’s what we decided and why.</p></PageIntro>
+  <SoftSection>
   <div class="wrap list">
     {studies.map(({ id, data }) => (
       <article>
@@ -20,7 +22,8 @@ const studies = (await getCollection('caseStudies')).sort((a, b) => a.data.order
       </article>
     ))}
   </div>
-  <ClosingCall />
+  </SoftSection>
+  <ClosingCall from="var(--teal-soft)" />
 </Base>
 <style>
   .list { display: grid; gap: clamp(3.5rem, 7vw, 6rem); padding-block: clamp(2rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem); }

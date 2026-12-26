@@ -21,6 +21,8 @@ const wave = (y: number, height: number, count: number) => {
   .moving-wave { position: relative; height: clamp(3.5rem, 9vw, 8.75rem); overflow: hidden; margin-bottom: -2px; }
   .tall { height: clamp(7.5rem, 17vw, 16rem); }
   svg { position: absolute; left: 0; bottom: 0; width: max(200%, 100rem); max-width: none; height: 100%; }
+  /* Lift the back layers slightly so they never show as a thin line under the front one. */
+  .far, .mid { bottom: 3px; }
   .far { opacity: 0.35; }
   .mid { opacity: 0.5; }
   :global(.motion) svg { animation: roll 48s linear infinite; }

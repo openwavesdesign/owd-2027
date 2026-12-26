@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
+import SoftSection from '../../components/SoftSection.astro';
 import Photo from '../../components/Photo.astro';
 import Quote from '../../components/Quote.astro';
 import ClosingCall from '../../components/ClosingCall.astro';
@@ -15,6 +16,7 @@ const { Content } = await render(study);
 ---
 <Base title={`${data.client} Case Study`} description={data.summary}>
   <PageIntro title={data.title}><p>{data.summary}</p></PageIntro>
+  <SoftSection next="var(--sand)">
   <div class="wrap study">
     <div class="photo-frame"><Photo name={data.photo} width={1200} height={900} sizes="(min-width: 56rem) 34rem, 90vw" /></div>
     <div class="prose">
@@ -22,6 +24,7 @@ const { Content } = await render(study);
       <Content />
     </div>
   </div>
+  </SoftSection>
   <section class="quote section"><div class="wrap"><Quote name={data.quoteName} role={data.quoteRole}>{data.quote}</Quote></div></section>
   <ClosingCall from="var(--sand)" />
 </Base>

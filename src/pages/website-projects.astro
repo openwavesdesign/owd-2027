@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
+import SoftSection from '../components/SoftSection.astro';
 import Photo from '../components/Photo.astro';
 import ClosingCall from '../components/ClosingCall.astro';
 import { site } from '../site';
@@ -9,6 +10,7 @@ import { site } from '../site';
   <PageIntro title="Ready to build? Start with a plan.">
     <p>I take on a small number of website projects for clients who already know what they need, usually after an audit or Strategy Session.</p>
   </PageIntro>
+  <SoftSection>
   <section class="wrap project">
     <div class="stack">
       <h2>What a project includes</h2>
@@ -26,7 +28,8 @@ import { site } from '../site';
     </div>
     <div class="photo-frame"><Photo name="website-project" width={960} height={1200} sizes="(min-width: 56rem) 28rem, 90vw" position="50% 50%" /></div>
   </section>
-  <ClosingCall />
+  </SoftSection>
+  <ClosingCall from="var(--teal-soft)" />
 </Base>
 <style>
   .project { display: grid; gap: 3rem; align-items: center; padding-block: clamp(2rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem); }
