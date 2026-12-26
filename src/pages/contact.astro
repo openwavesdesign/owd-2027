@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../site';
+---
+<Base title="Contact" description="Book a free 15-minute call or send Craig a message about your website, content or marketing.">
+  <PageIntro title="Tell me what you’re stuck on."><p>Book a time to talk, or send a message if you’d rather write it down.</p></PageIntro>
+  <div class="wrap contact">
+    <div class="stack">
+      <h2>Book a free call</h2>
+      <p>It’s 15 minutes by phone. We’ll talk through what’s going on, and I’ll tell you whether I can help.</p>
+      <div class="actions"><a class="button" href={site.bookingUrl}>{site.bookingLabel}</a></div>
+      <h3 class="other">Email, call or text</h3>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`tel:${site.phone}`}>{site.phone}</a></p>
+    </div>
+    <div class="stack"><h2>Send a message</h2><ContactForm /></div>
+  </div>
+</Base>
+<style>
+  .contact { display: grid; gap: 3.5rem; padding-block: clamp(2rem, 4vw, 3rem) var(--section); }
+  h2 { font-size: clamp(1.6rem, 3vw, 2rem); }
+  .other { padding-top: 1.75rem; }
+  @media (min-width: 56rem) { .contact { grid-template-columns: 1fr 1.3fr; gap: 5rem; } }
+</style>

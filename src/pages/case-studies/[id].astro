@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Photo from '../../components/Photo.astro';
+import Quote from '../../components/Quote.astro';
+import ClosingCall from '../../components/ClosingCall.astro';
+export async function getStaticPaths() {
+  const studies = await getCollection('caseStudies');
+  return studies.map((study) => ({ params: { id: study.id }, props: { study } }));
+}
+const { study } = Astro.props;
+const { data } = study;
+const { Content } = await render(study);
+---
+<Base title={`${data.client} Case Study`} description={data.summary}>
+  <PageIntro title={data.title}><p>{data.summary}</p></PageIntro>
+  <div class="wrap study">
+    <div class="photo-frame"><Photo name={data.photo} width={1200} height={900} sizes="(min-width: 56rem) 34rem, 90vw" /></div>
+    <div class="prose">
+      <p class="who">{data.client}. {data.what}.{' '}<a href={data.site}>Visit the website</a></p>
+      <Content />
+    </div>
+  </div>
+  <section class="quote section"><div class="wrap"><Quote name={data.quoteName} role={data.quoteRole}>{data.quote}</Quote></div></section>
+  <ClosingCall from="var(--sand)" />
+</Base>
+<style>
+  .study { display: grid; gap: 2.5rem; padding-block: clamp(2rem, 4vw, 3rem) var(--section); align-items: start; }
+  .photo-frame { border-radius: 2rem; overflow: hidden; }
+  .prose :global(h2) { font-size: 1.6rem; margin: 2.25rem 0 0.75rem; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.4rem; margin-block: 1rem; }
+  .prose :global(li) { margin-top: 0.4rem; }
+  .prose :global(li::marker) { color: var(--teal-deep); }
+  .quote { background: var(--sand); padding-bottom: clamp(1.5rem, 4vw, 3rem); }
+  .quote :global(blockquote) { font-size: clamp(1.15rem, 2vw, 1.45rem); }
+  @media (min-width: 56rem) { .study { grid-template-columns: 1fr 1.1fr; gap: 4.5rem; } .photo-frame { position: sticky; top: 2rem; } }
+</style>

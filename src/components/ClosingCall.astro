@@ -1,0 +1,22 @@
+---
+import { site } from '../site';
+import Wave from './Wave.astro';
+interface Props { from?: string }
+const { from = 'var(--white)' } = Astro.props;
+---
+<div style={`background:${from}`}><Wave to="var(--ocean)" back="var(--teal)" /></div>
+<section class="on-dark closing">
+  <div class="wrap">
+    <h2>Have a question about your website or marketing?</h2>
+    <p class="lead">Book a free 15-minute call. We’ll talk through what’s going on, and I’ll tell you whether I can help.</p>
+    <div class="actions">
+      <a class="button" href={site.bookingUrl}>{site.bookingLabel}</a>
+      <a href="/contact/">Or send me a message</a>
+    </div>
+  </div>
+</section>
+<style>
+  .closing { padding-block: clamp(2rem, 5vw, 4rem) var(--section); }
+  h2 { max-width: 18em; }
+  .lead { margin-top: 1.25rem; }
+</style>

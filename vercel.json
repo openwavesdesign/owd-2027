@@ -1,0 +1,461 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/thank-you-audit",
+      "destination": "/thank-you/",
+      "permanent": true
+    },
+    {
+      "source": "/thank-you-audit/",
+      "destination": "/thank-you/",
+      "permanent": true
+    },
+    {
+      "source": "/thank-you-free-audit",
+      "destination": "/thank-you/",
+      "permanent": true
+    },
+    {
+      "source": "/thank-you-free-audit/",
+      "destination": "/thank-you/",
+      "permanent": true
+    },
+    {
+      "source": "/pricing",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/pricing/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/website-pricing-calculator",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/website-pricing-calculator/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/faq/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/growth-by-design",
+      "destination": "/services/",
+      "permanent": false
+    },
+    {
+      "source": "/growth-by-design/",
+      "destination": "/services/",
+      "permanent": false
+    },
+    {
+      "source": "/portfolio/jos-desserts",
+      "destination": "/case-studies/jos-desserts/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/jos-desserts/",
+      "destination": "/case-studies/jos-desserts/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/dan-tremblay-music",
+      "destination": "/case-studies/dan-tremblay-music/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/dan-tremblay-music/",
+      "destination": "/case-studies/dan-tremblay-music/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/case-studies/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/(.*)",
+      "destination": "/case-studies/",
+      "permanent": true
+    },
+    {
+      "source": "/project-type",
+      "destination": "/case-studies/",
+      "permanent": true
+    },
+    {
+      "source": "/project-type/(.*)",
+      "destination": "/case-studies/",
+      "permanent": true
+    },
+    {
+      "source": "/project-tag",
+      "destination": "/case-studies/",
+      "permanent": true
+    },
+    {
+      "source": "/project-tag/(.*)",
+      "destination": "/case-studies/",
+      "permanent": true
+    },
+    {
+      "source": "/work",
+      "destination": "/case-studies/",
+      "permanent": true
+    },
+    {
+      "source": "/work/(.*)",
+      "destination": "/case-studies/",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/login",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/login/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/cart",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/cart/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/checkout",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/checkout/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/my-account",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/my-account/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hello-world",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hello-world/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/product",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/product/(.*)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/product-category",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/(.*)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/testimonial",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/testimonial/(.*)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/feed",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/feed/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/blog/(.*)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/category",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/category/(.*)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/how-i-learned-wordpress",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/how-i-learned-wordpress/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/big-businesses-are-successful-when",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/big-businesses-are-successful-when/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/why-structured-data-is-important-for-seo",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/why-structured-data-is-important-for-seo/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/a-beginners-guide-to-css",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/a-beginners-guide-to-css/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/an-interesting-study-of-color",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/an-interesting-study-of-color/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/my-first-wordcamp",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/my-first-wordcamp/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/wordcamp-lehigh-valley",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/wordcamp-lehigh-valley/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/where-i-get-answers-to-my-wordpress-questions",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/where-i-get-answers-to-my-wordpress-questions/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/2025-web-design-trends-small-businesses-should-know",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/2025-web-design-trends-small-businesses-should-know/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/free-tutorial-for-making-a-website",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/free-tutorial-for-making-a-website/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/my-favorite-wordpress-books",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/my-favorite-wordpress-books/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/create-a-link-in-wordpress",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/create-a-link-in-wordpress/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/my-resources-for-learning-wordpress",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/my-resources-for-learning-wordpress/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/wordpress-for-business",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/wordpress-for-business/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/use-child-theme",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/use-child-theme/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/training-customers-to-use-wordpress",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/training-customers-to-use-wordpress/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/wordpress-podcasts",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/wordpress-podcasts/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/why-your-business-needs-a-website-partner-not-just-a-designer",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/why-your-business-needs-a-website-partner-not-just-a-designer/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/web-design-for-yoga-studios-what-your-website-needs-to-fill-classes-and-build-trust",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/web-design-for-yoga-studios-what-your-website-needs-to-fill-classes-and-build-trust/",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}

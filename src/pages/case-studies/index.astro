@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Photo from '../../components/Photo.astro';
+import ClosingCall from '../../components/ClosingCall.astro';
+const studies = (await getCollection('caseStudies')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Case Studies" description="How small business owners worked out what their website needed, and what we built.">
+  <PageIntro title="The decisions behind the websites."><p>Each project started with a question about what the business needed most. Here’s what we decided and why.</p></PageIntro>
+  <div class="wrap list">
+    {studies.map(({ id, data }) => (
+      <article>
+        <div class="photo-frame"><Photo name={data.photo} width={1200} height={900} sizes="(min-width: 56rem) 34rem, 90vw" /></div>
+        <div class="stack">
+          <h2><a href={`/case-studies/${id}/`}>{data.title}</a></h2>
+          <p class="who">{data.client}, {data.what.charAt(0).toLowerCase() + data.what.slice(1)}</p>
+          <p>{data.summary}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+  <ClosingCall />
+</Base>
+<style>
+  .list { display: grid; gap: clamp(3.5rem, 7vw, 6rem); padding-block: clamp(2rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem); }
+  article { display: grid; gap: 1.75rem; align-items: center; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
+  h2 a { color: inherit; text-decoration-color: var(--teal); }
+  .who { font: 600 1rem/1.4 var(--head); color: var(--teal-deep); }
+  .photo-frame { border-radius: 2rem; overflow: hidden; }
+  @media (min-width: 56rem) { article { grid-template-columns: 1fr 1fr; gap: 4rem; } article:nth-child(even) .photo-frame { order: 2; } }
+</style>

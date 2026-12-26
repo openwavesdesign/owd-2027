@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { site } from '../site';
+---
+<Base title="Privacy" description="What information this website collects and how it is used.">
+  <PageIntro title="Privacy"><p>What this website collects, and what happens to it.</p></PageIntro>
+  <div class="wrap page">
+    <h2>When you contact me</h2>
+    <p>The contact form is provided by HubSpot, which stores your message and contact details for me and may use cookies. If you book a call, Calendly collects the details you enter to schedule it. I use this information to reply to you and to work with you.</p>
+    <p>You can read the <a href="https://legal.hubspot.com/privacy-policy">HubSpot privacy policy</a> and the <a href="https://calendly.com/legal/privacy-notice">Calendly privacy notice</a>.</p>
+    <h2>When you visit</h2>
+    <p>This site is hosted by Vercel, which processes technical information such as your IP address to deliver pages and keep the service secure. The site doesn’t use advertising trackers.</p>
+    <h2>Your choices</h2>
+    <p>Email <a href={`mailto:${site.email}`}>{site.email}</a> to ask what information I have about you, correct it, or have it deleted.</p>
+  </div>
+</Base>
+<style>.page { padding-block: 1rem var(--section); } h2 { font-size: 1.6rem; margin: 2.25rem 0 0.75rem; }</style>

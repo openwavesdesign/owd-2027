@@ -1,0 +1,48 @@
+---
+import { site } from '../site';
+import Wordmark from './Wordmark.astro';
+const path = Astro.url.pathname;
+const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header>
+  <div class="wrap bar">
+    <a class="home" href="/" aria-label="Open Waves Design home"><Wordmark /></a>
+    <button type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <ul>
+        {site.nav.map(({ label, href }) => <li><a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a></li>)}
+        <li><a class="button book" href={site.bookingUrl}>Book a free call</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('header button')!;
+  const header = button.closest('header')!;
+  const set = (open: boolean) => { button.setAttribute('aria-expanded', String(open)); button.textContent = open ? 'Close' : 'Menu'; };
+  header.classList.add('js');
+  button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
+  header.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { set(false); button.focus(); }
+  });
+</script>
+<style>
+  header { background: var(--sand); position: relative; z-index: 5; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1rem; }
+  .home { display: block; width: clamp(10.5rem, 17vw, 13rem); }
+  .home :global(svg) { display: block; width: 100%; }
+  ul { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.75rem; }
+  nav a { font-family: var(--head); font-weight: 600; font-size: 1rem; }
+  nav a:not(.button) { display: block; padding: 0.6rem 0; color: var(--ocean); text-decoration: none; }
+  nav a:not(.button):hover, nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--teal); text-decoration-thickness: 3px; text-underline-offset: 0.45em; }
+  .book { padding: 0.7rem 1.25rem; }
+  button { display: none; font: 600 1rem var(--head); color: var(--ocean); background: transparent; border: 2px solid var(--teal); border-radius: 999px; padding: 0.55rem 1.2rem; cursor: pointer; }
+  @media (max-width: 56rem) {
+    .js button { display: block; }
+    .js nav { display: none; width: 100%; }
+    .js button[aria-expanded='true'] + nav { display: block; }
+    .js ul { flex-direction: column; align-items: stretch; padding-block: 0.5rem 1rem; }
+    .js nav a:not(.button) { font-size: 1.2rem; padding: 0.75rem 0; }
+    .js .book { display: block; margin-top: 0.75rem; padding: 0.95rem; }
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+/** Example audit scores, drawn as water levels. The numbers are samples, not a real client. */
+const areas = [
+  { name: 'Strategy', score: 2, checks: 'Is it clear who you help and what to do next?' },
+  { name: 'User experience', score: 4, checks: 'Can people find things and take action?' },
+  { name: 'Design', score: 3, checks: 'Does it look credible and fit your business?' },
+  { name: 'Content', score: 2, checks: 'Does it answer your customers’ questions?' },
+  { name: 'Accessibility', score: 3, checks: 'Can people with disabilities use it?' },
+  { name: 'Platform', score: 5, checks: 'Is it the right system, and is it healthy?' },
+];
+const total = areas.reduce((sum, a) => sum + a.score, 0);
+---
+<figure class="on-dark">
+  <figcaption>
+    <h3>What your scores look like</h3>
+    <p>This is an example. You’ll see the reason behind each score and what would raise it.</p>
+  </figcaption>
+  <ul>
+    {areas.map(({ name, score, checks }, i) => {
+      const y = 100 - score * 18 - 4;
+      return (
+        <li>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs><clipPath id={`port-${i}`}><circle cx="50" cy="50" r="43" /></clipPath></defs>
+            <g clip-path={`url(#port-${i})`}>
+              <rect width="100" height="100" fill="#25496a" />
+              <path d={`M0 ${y}c16-9 34-9 50 0s34 9 50 0V100H0Z`} fill="var(--teal)" opacity="0.55" />
+              <path d={`M0 ${y + 5}c16 8 34 8 50 0s34-8 50 0V100H0Z`} fill="var(--teal)" />
+            </g>
+            <circle cx="50" cy="50" r="45.5" fill="none" stroke="var(--sand)" stroke-width="5" />
+          </svg>
+          <div>
+            <p class="name">{name}: {score} out of&nbsp;5</p>
+            <p class="check">{checks}</p>
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+  <p class="total">Example total: {total} out of 30</p>
+</figure>
+<style>
+  figure { margin: 0; border-radius: 2rem; padding: clamp(1.5rem, 4vw, 3.25rem); }
+  figcaption p { margin-top: 0.6rem; }
+  ul { list-style: none; display: grid; gap: 1.5rem 2.5rem; margin-block: 2rem; }
+  li { display: grid; grid-template-columns: 4.75rem 1fr; gap: 1.1rem; align-items: center; }
+  svg { display: block; width: 100%; }
+  .name { font: 600 1.05rem/1.3 var(--head); color: var(--white); }
+  .check { margin-top: 0.25rem; font-size: 1rem; line-height: 1.45; }
+  .total { font: 600 1.1rem/1.4 var(--head); color: var(--white); }
+  @media (min-width: 40rem) { ul { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 64rem) { ul { grid-template-columns: repeat(3, 1fr); } }
+</style>

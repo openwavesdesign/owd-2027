@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Photo from '../components/Photo.astro';
+import ClosingCall from '../components/ClosingCall.astro';
+import { site } from '../site';
+---
+<Base title="Website Projects" description="Website design and development for small businesses that already have a plan. A small number of projects at a time.">
+  <PageIntro title="Ready to build? Start with a plan.">
+    <p>I take on a small number of website projects for clients who already know what they need, usually after an audit or Strategy Session.</p>
+  </PageIntro>
+  <section class="wrap project">
+    <div class="stack">
+      <h2>What a project includes</h2>
+      <ul class="checks">
+        <li>A site designed around your brand and your main goal</li>
+        <li>A layout that works on phones, tablets and computers</li>
+        <li>Contact, booking or order forms that fit how you work</li>
+        <li>Page titles, descriptions and a sitemap for search engines</li>
+        <li>Training so you can handle everyday updates</li>
+      </ul>
+      <p>I use AI tools to speed up the build, and I check everything before it goes live.</p>
+      <h2 class="second">What it costs</h2>
+      <p>Every project gets a fixed quote after we agree on the plan, so you know the price before work starts.</p>
+      <div class="actions"><a class="button" href={site.bookingUrl}>{site.bookingLabel}</a><a href="/case-studies/">See past projects</a></div>
+    </div>
+    <div class="photo-frame"><Photo name="website-project" width={960} height={1200} sizes="(min-width: 56rem) 28rem, 90vw" position="50% 50%" /></div>
+  </section>
+  <ClosingCall />
+</Base>
+<style>
+  .project { display: grid; gap: 3rem; align-items: center; padding-block: clamp(2rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem); }
+  .second { padding-top: 1rem; }
+  .photo-frame { border-radius: 2rem; overflow: hidden; }
+  @media (min-width: 56rem) { .project { grid-template-columns: 1.2fr 0.85fr; gap: 5rem; } }
+</style>

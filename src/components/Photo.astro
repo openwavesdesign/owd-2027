@@ -1,0 +1,43 @@
+---
+/**
+ * Shows src/assets/photos/<name>.(jpg|jpeg|png|webp|avif) when it exists.
+ * Until then, shows a labeled placeholder that says which photo belongs there.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { photos } from '../site';
+
+interface Props { name: string; width: number; height: number; sizes?: string; eager?: boolean; position?: string }
+const { name, width, height, sizes = '100vw', eager = false, position = '50% 30%' } = Astro.props;
+
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/photos/*.{jpg,jpeg,png,webp,avif}', { eager: true });
+const match = Object.entries(files).find(([path]) => path.split('/').pop()!.replace(/\.[^.]+$/, '') === name);
+const info = photos[name];
+if (!info) throw new Error(`Photo "${name}" is not listed in src/site.ts`);
+const widths = [400, 800, 1200, 1600].filter((w) => match && w <= match[1].default.width);
+---
+{match ? (
+  <Image
+    src={match[1].default}
+    alt={info.alt}
+    width={width}
+    height={height}
+    fit="cover"
+    widths={widths.length ? widths : undefined}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    class="photo"
+    style={`aspect-ratio:${width}/${height};object-position:${position}`}
+  />
+) : (
+  <div class="photo placeholder" style={`aspect-ratio:${width}/${height}`}>
+    <p><strong>Photo to add</strong><br />{info.shot}<br /><code>{name}.jpg</code></p>
+  </div>
+)}
+<style>
+  .photo { display: block; width: 100%; height: auto; object-fit: cover; }
+  .placeholder { display: grid; place-items: center; text-align: center; padding: 12%; background: #d8ebe9; color: var(--ocean); }
+  .placeholder p { margin: 0; font-size: 0.95rem; line-height: 1.45; max-width: 16rem; }
+  .placeholder code { font-size: 0.85em; }
+</style>
