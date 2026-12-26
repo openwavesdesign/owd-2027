@@ -4,7 +4,6 @@ import WaveRing from '../components/WaveRing.astro';
 import Photo from '../components/Photo.astro';
 import Scorecard from '../components/Scorecard.astro';
 import MotionToggle from '../components/MotionToggle.astro';
-import Wave from '../components/Wave.astro';
 import MovingWave from '../components/MovingWave.astro';
 import Quote from '../components/Quote.astro';
 import ClosingCall from '../components/ClosingCall.astro';
@@ -44,15 +43,18 @@ const steps = [
         <WaveRing><Photo name="craig-hero" width={900} height={900} sizes="(min-width: 56rem) 26rem, 75vw" eager /></WaveRing>
       </div>
     </div>
-    <Wave to="var(--white)" back="var(--teal)" />
+    <MovingWave to="var(--teal-soft)" tall />
   </section>
 
-  <section class="wrap questions">
+  <section class="questions">
+    <div class="wrap">
     <div class="questions-top">
       <div><h2>Questions I can help you answer</h2><p>Choose one for a quick answer.</p></div>
       <MotionToggle />
     </div>
     <ul>{questions.map(({ q, a }) => <li><details><summary>{q}</summary><p>{a}</p></details></li>)}</ul>
+    </div>
+    <MovingWave to="var(--white)" back="var(--white)" />
   </section>
 
   <section class="wrap how" id="how-it-works">
@@ -123,11 +125,12 @@ const steps = [
   .text-link { font-family: var(--head); font-weight: 600; color: var(--ocean); }
   .portrait { width: min(100%, 26rem); justify-self: center; }
 
-  .questions { padding-block: clamp(2.5rem, 5vw, 4rem) var(--section); }
+  .questions { background: var(--teal-soft); padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+  .questions ul { margin-bottom: clamp(3.5rem, 6vw, 5rem); }
   .questions-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; }
   .questions-top p { margin-top: 0.6rem; }
   .questions ul { list-style: none; display: grid; align-items: start; gap: 2.4rem; margin-top: 2.5rem; }
-  .questions li { --tint: var(--teal-pale); position: relative; width: fit-content; max-width: 30rem; }
+  .questions li { --tint: var(--white); position: relative; width: fit-content; max-width: 30rem; }
   .questions li:nth-child(even) { --tint: var(--sand); justify-self: end; }
   /* Two small circles make each one a thought bubble. */
   .questions li::before, .questions li::after { content: ''; position: absolute; border-radius: 50%; background: var(--tint); }
@@ -153,7 +156,7 @@ const steps = [
   .questions li:hover, .questions li:focus-within, .questions li:has(details[open]), :global(.still) .questions li { animation-play-state: paused !important; }
   @keyframes bob { 0% { transform: translate(-3px, 8px); } 50% { transform: translate(4px, 0); } 100% { transform: translate(-2px, -8px); } }
 
-  .how { padding-bottom: var(--section); scroll-margin-top: 2rem; }
+  .how { padding-block: clamp(2rem, 4vw, 3rem) var(--section); scroll-margin-top: 2rem; }
   .how ol { list-style: none; display: grid; gap: 2.25rem; margin-block: 2.75rem 3.5rem; }
   .how li { display: grid; grid-template-columns: 3.25rem 1fr; column-gap: 1.25rem; align-items: center; align-content: start; }
   .num { display: grid; place-items: center; width: 3.25rem; aspect-ratio: 1; border-radius: 50%; border: 4px solid var(--teal); font: 700 1.35rem/1 var(--head); color: var(--ocean); }

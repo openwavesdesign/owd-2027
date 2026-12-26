@@ -53,8 +53,8 @@ To add a case study, copy a Markdown file in `src/data/case-studies/`, then add 
 ## Movement
 
 - On the home page, the question bubbles bob, the water in the example scores rolls, and the splash sweeps around your photo once.
-- The waves above "Hi, I'm Craig" and above the closing "Have a question" section roll slowly. The closing section is on most pages.
-- The waves under the page titles stay still.
+- The waves under the home page hero, below the question bubbles, above "Hi, I'm Craig" and above the closing "Have a question" section roll slowly. The closing section is on most pages.
+- The waves under the page titles on the other pages stay still.
 - The **Pause motion** button stops all of it, and the choice is remembered.
 - Nothing moves for visitors whose device is set to reduce motion.
 - The bubble answers are drafts. Edit them near the top of `src/pages/index.astro`.
